@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jinn-Markdown</title>
+<link rel="stylesheet" href="jinn://app/vditor/dist/index.css">
+<link rel="stylesheet" href="jinn://app/ui/style.css">
+<!-- Loaded here because the engine would otherwise inject it as an inline script, which the CSP blocks. -->
+<script id="vditorIconScript" src="jinn://app/vditor/dist/js/icons/material.js" defer></script>
+<script src="jinn://app/vditor/dist/index.min.js" defer></script>
+<script src="jinn://app/ui/exporter.js" defer></script>
+<script src="jinn://app/ui/renderer.js" defer></script>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar" aria-label="Sidebar">
+    <div class="tabs" role="tablist">
+      <button id="tab-outline" role="tab" aria-selected="true" aria-controls="outline">Outline</button>
+      <button id="tab-files" role="tab" aria-selected="false" aria-controls="files">Files</button>
+    </div>
+    <nav id="outline" role="tabpanel" aria-labelledby="tab-outline"></nav>
+    <nav id="files" role="tabpanel" aria-labelledby="tab-files" hidden></nav>
+  </aside>
+  <main id="stage">
+    <div id="tabs" role="tablist" aria-label="Open documents"></div>
+    <form id="findbar" hidden>
+      <div>
+      <input id="find-input" type="text" aria-label="Find in document" placeholder="Find" spellcheck="false">
+      <span id="find-count" role="status"></span>
+      <button type="button" id="find-prev">Previous</button>
+      <button type="submit">Next</button>
+      <button type="button" id="find-close">Close</button>
+      </div>
+      <div id="replace-row" hidden>
+        <input id="replace-input" type="text" aria-label="Replace with" placeholder="Replace with" spellcheck="false">
+        <button type="button" id="replace-one">Replace</button>
+        <button type="button" id="replace-all">Replace all</button>
+      </div>
+    </form>
+    <div id="pages"></div>
+  </main>
+  <footer id="status">
+    <span id="doc-name">Untitled</span>
+    <span id="message" role="status"></span>
+    <span id="mode"></span>
+    <span id="words">0 words</span>
+  </footer>
+</div>
+<div id="export" class="doc" aria-hidden="true"></div>
+</body>
+</html>

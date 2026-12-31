@@ -1,0 +1,54 @@
+{
+  "name": "jinn-markdown",
+  "productName": "Jinn-Markdown",
+  "version": "0.3.1",
+  "description": "A live-formatting markdown editor",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "org.jinn.markdown",
+    "files": [
+      "src/**/*",
+      "node_modules/vditor/dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "md",
+          "markdown"
+        ],
+        "name": "Markdown document",
+        "role": "Editor"
+      }
+    ],
+    "artifactName": "Jinn-Markdown-Setup-${version}.${ext}",
+    "extraResources": [
+      "LICENSE",
+      "THIRD-PARTY-NOTICES.txt"
+    ]
+  },
+  "dependencies": {
+    "docx": "9.23.0",
+    "vditor": "4.0.1"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "license": "MIT",
+  "author": "th3n00bc0d3r",
+  "homepage": "https://github.com/th3n00bc0d3r/Jinn-Markdown#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/th3n00bc0d3r/Jinn-Markdown.git"
+  }
+}

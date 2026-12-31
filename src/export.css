@@ -1,0 +1,15 @@
+body { margin: 0; background: #fff; color: #17302e; font: 17px/1.7 Charter, "Sitka Text", Georgia, serif; }
+.doc { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; overflow-wrap: break-word; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 1.5em 0 .5em; }
+h1 { font-size: 2.1em; margin-top: 0; }
+a { color: #94610f; }
+img, svg { max-width: 100%; }
+blockquote { margin: 1em 0; padding-left: 16px; border-left: 3px solid #94610f; color: #55706c; }
+code { font: .86em "Cascadia Code", Consolas, monospace; background: #e9f0ee; padding: .15em .35em; border-radius: 3px; }
+pre { overflow-x: auto; }
+pre > code { display: block; padding: 14px 16px; line-height: 1.55; }
+table { border-collapse: collapse; display: block; overflow-x: auto; }
+th, td { border: 1px solid #cbd9d6; padding: 6px 12px; }
+th { background: #e9f0ee; }
+hr { border: 0; height: 1px; background: #cbd9d6; }
+li input[type="checkbox"] { margin-right: .5em; }
