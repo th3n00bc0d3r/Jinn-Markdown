@@ -2,6 +2,7 @@
 const { app, BrowserWindow, Menu, dialog, ipcMain, nativeTheme, net, protocol, session, shell } = require('electron');
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const { isDefault, SETTINGS_URL } = require('./default-app.js');
 
 const ROOT = path.join(__dirname, '..');
 const APP_DIRS = { ui: __dirname, vditor: path.join(ROOT, 'node_modules', 'vditor') };
@@ -191,18 +192,44 @@ async function saveDoc(id, text, saveAs, auto) {
 /* ---------- settings and crash recovery ---------- */
 
 const userFile = (name) => path.join(app.getPath('userData'), name);
-let settings = { autosave: false };
+const settings = { autosave: false, askDefault: true };
 
 async function loadSettings() {
   try {
-    settings.autosave = JSON.parse(await fs.readFile(userFile('settings.json'), 'utf8')).autosave === true;
+    const saved = JSON.parse(await fs.readFile(userFile('settings.json'), 'utf8'));
+    settings.autosave = saved.autosave === true;
+    settings.askDefault = saved.askDefault !== false;
   } catch { /* first run */ }
+}
+
+const saveSettings = () =>
+  fs.writeFile(userFile('settings.json'), JSON.stringify(settings)).catch((err) => console.error(err));
+
+/** Ticks the menu item when .md files open with this app. */
+async function showDefaultState() {
+  const item = Menu.getApplicationMenu()?.getMenuItemById('default-app');
+  if (item) item.checked = await isDefault();
+}
+
+async function askToBeDefault() {
+  if (!app.isPackaged || !settings.askDefault || !win || await isDefault()) return;
+  const { response, checkboxChecked } = await dialog.showMessageBox(win, {
+    type: 'question', buttons: ['Open Settings', 'Not now'], defaultId: 0, cancelId: 1, noLink: true,
+    message: 'Make Jinn-Markdown your default app for Markdown files?',
+    detail: 'Windows Settings will open. Choose Jinn-Markdown for .md there.',
+    checkboxLabel: "Don't ask again",
+  });
+  if (checkboxChecked) {
+    settings.askDefault = false;
+    await saveSettings();
+  }
+  if (response === 0) await shell.openExternal(SETTINGS_URL);
 }
 
 function setAutosave(on) {
   settings.autosave = on;
   win?.webContents.send('command', 'autosave', on);
-  fs.writeFile(userFile('settings.json'), JSON.stringify(settings)).catch((err) => console.error(err));
+  saveSettings();
 }
 
 // Unsaved text from every tab is kept in one file. Writes are queued so they land in order.
@@ -348,6 +375,7 @@ function registerIpc() {
   handle('start', async () => {
     const css = await fs.readFile(customCssPath(), 'utf8').catch(() => '');
     const recovered = await recoverDrafts();
+    if (!recovered.length) setTimeout(() => askToBeDefault().catch((err) => console.error(err)), 1500);
     return {
       css,
       autosave: settings.autosave,
@@ -435,6 +463,10 @@ function buildMenu() {
       item('New Tab', 'new', 'Ctrl+N'), item('Open…', 'open', 'Ctrl+O'), item('Open Folder…', 'open-folder', 'Ctrl+Shift+O'),
       sep, item('Save', 'save', 'Ctrl+S'), item('Save As…', 'save-as', 'Ctrl+Shift+S'),
       { label: 'Auto-Save', type: 'checkbox', checked: settings.autosave, click: (mi) => setAutosave(mi.checked) },
+      { id: 'default-app', label: 'Default App for Markdown Files…', type: 'checkbox', visible: process.platform === 'win32', click: async () => {
+        await showDefaultState(); // clicking toggles the tick; only Windows decides what it should be
+        shell.openExternal(SETTINGS_URL);
+      } },
       sep, { label: 'Export', submenu: [
         item('PDF…', 'export', 'Ctrl+Shift+E', 'pdf'), item('Word…', 'export', 'Ctrl+Shift+W', 'docx'), item('HTML…', 'export', undefined, 'html'),
       ] },
@@ -490,6 +522,7 @@ function createWindow() {
     e.preventDefault();
     win.webContents.send('command', 'close');
   });
+  win.on('focus', showDefaultState); // also catches coming back from Settings
   win.on('closed', () => { win = null; });
   win.loadURL('jinn://app/ui/index.html');
 }

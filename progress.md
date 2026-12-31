@@ -1,8 +1,14 @@
 # Jinn-Markdown progress
 
-Last updated: 2026-12-31. Current version: 0.3.1
+Last updated: 2027-01-01. Current version: 0.4.0
 
 ## Done
+
+### 0.4.0 (2027-01-01)
+
+- [x] Asks at startup to become the default app for Markdown files, with a "Don't ask again" checkbox
+- [x] File > Default App for Markdown Files, ticked when it is the default
+- [x] Listed under Settings > Default apps in Windows
 
 ### 0.3.1 (2026-12-31)
 

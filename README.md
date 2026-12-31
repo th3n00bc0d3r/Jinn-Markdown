@@ -18,6 +18,7 @@ It is not code-signed, so Windows SmartScreen may ask you to confirm.
 - Find and replace, optional auto-save, and recovery of unsaved work after a crash
 - Tabs, each with its own undo history
 - Export to Word (native equations and footnotes), PDF and self-contained HTML; pasted images are saved to `assets/` beside the document
+- Can be your default app for `.md` files: File > Default App for Markdown Files
 - Custom styling: View > Edit Custom CSS
 
 ## Development
@@ -31,6 +32,7 @@ Needs Node.js.
     npx electron tools/smoke-export.js <empty folder>
     npx electron tools/smoke-recovery.js crash <empty folder>    # crash recovery check, part 1
     npx electron tools/smoke-recovery.js restore <same folder>   # part 2
+    node tools/test-default-app.js
     npm run dist                               # build the Windows installer into dist/
 
 If `npm start` reports that Electron is missing, run `node node_modules/electron/install.js`.

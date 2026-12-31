@@ -1,7 +1,7 @@
 {
   "name": "jinn-markdown",
   "productName": "Jinn-Markdown",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "A live-formatting markdown editor",
   "main": "src/main.js",
   "scripts": {
@@ -26,15 +26,19 @@
           "md",
           "markdown"
         ],
-        "name": "Markdown document",
-        "role": "Editor"
+        "name": "JinnMarkdown.Document",
+        "role": "Editor",
+        "description": "Markdown document"
       }
     ],
     "artifactName": "Jinn-Markdown-Setup-${version}.${ext}",
     "extraResources": [
       "LICENSE",
       "THIRD-PARTY-NOTICES.txt"
-    ]
+    ],
+    "nsis": {
+      "include": "build/installer.nsh"
+    }
   },
   "dependencies": {
     "docx": "9.23.0",
